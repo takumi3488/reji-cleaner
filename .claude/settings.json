@@ -4,7 +4,7 @@
       {
         "hooks": [
           {
-            "command": "bun run lint:fix",
+            "command": "bun run fmt:fix && bun run lint:fix",
             "type": "command"
           }
         ],

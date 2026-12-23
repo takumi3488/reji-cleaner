@@ -4,15 +4,14 @@
   "type": "module",
   "scripts": {
     "start": "bun src/index.ts",
-    "lint": "biome check ./src",
-    "lint:fix": "biome check --write --unsafe ./src"
+    "fmt": "bun fmt --no-script --check",
+    "fmt:fix": "bun fmt --no-script",
+    "lint": "bun lint --no-script",
+    "lint:fix": "bun lint --no-script --fix",
+    "typecheck": "bun check"
   },
   "devDependencies": {
-    "@biomejs/biome": "2.6.11",
     "@types/bun": "latest"
-  },
-  "peerDependencies": {
-    "typescript": "^5.0.0 || ^6.0.0 || ^7.0.0"
   },
   "dependencies": {
     "@opentelemetry/api": "^1.9.1",
@@ -24,7 +23,6 @@
     "@opentelemetry/sdk-logs": "^0.223.0",
     "@opentelemetry/sdk-metrics": "^2.7.1",
     "@opentelemetry/sdk-trace-node": "^2.7.1",
-    "@opentelemetry/semantic-conventions": "^1.41.1",
-    "@typescript/native-preview": "^7.0.0-dev.20250822.1"
+    "@opentelemetry/semantic-conventions": "^1.41.1"
   }
 }

@@ -10,8 +10,16 @@ runs:
     
     - name: Install dependencies
       shell: bash
-      run: bun install
+      run: bun install --frozen-lockfile
     
+    - name: Check types
+      shell: bash
+      run: bun run typecheck
+
+    - name: Check format
+      shell: bash
+      run: bun run fmt
+
     - name: Run lint
       shell: bash
       run: bun run lint

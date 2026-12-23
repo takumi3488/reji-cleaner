@@ -1,0 +1,11 @@
+[fmt]
+useTabs = true
+sortImports = true
+# renovate.json5 is distributed by Terraform. Only src was formatted before.
+ignorePatterns = [
+	"renovate.json5",
+	"**/*.md",
+	"*.json",
+	".github/**",
+	".claude/**",
+]

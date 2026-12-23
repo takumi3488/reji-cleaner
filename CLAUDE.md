@@ -10,13 +10,14 @@ reji-cleaner is a Docker Registry cleanup CLI tool built with Bun and TypeScript
 
 ### Essential Commands
 - `bun src/index.ts` - Run the application
-- `bun run lint` - Run Biome linter on src directory  
-- `bun run lint:fix` - Run Biome linter with auto-fix
+- `bun run typecheck` - Type check with `bun check`
+- `bun run fmt` / `bun run fmt:fix` - Check / apply formatting with `bun fmt`
+- `bun run lint` / `bun run lint:fix` - Lint with `bun lint` / with auto-fix
 - `bun install` - Install dependencies (use frozen lockfile in production)
 - `bun test` - Run tests (when test files are added)
 
 ### Docker Commands
-- `docker build -t reji-cleaner .` - Build Docker image
+- `docker build -t reji-cleaner .` - Build Docker image (compiled ahead of time with `bun compile`; type errors fail the build)
 - `docker run --env-file .env reji-cleaner` - Run container with environment variables
 
 ## Architecture
@@ -76,7 +77,7 @@ Test files should be named `*.test.ts` and placed alongside source files or in a
 ## Code Style
 
 - TypeScript with strict mode enabled
-- Biome for linting and formatting (tab indentation, double quotes)
+- `bun fmt` and `bun lint` for formatting and linting (tab indentation, double quotes; options in `bunfig.toml`)
 - Interfaces for type definitions
 - Class-based architecture for the main client
 - Descriptive logging with color-coded output levels
