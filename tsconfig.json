@@ -1,14 +1,18 @@
 {
     "compilerOptions": {
-        "module": "commonjs",
+        "module": "esnext",
+        "moduleResolution": "bundler",
         "target": "es2017",
-        "inlineSourceMap": true,
-        "outDir": "./",
-        "declaration": true,
-        "experimentalDecorators": true,
+        "types": [
+            "bun"
+        ],
+        "strict": true,
+        "skipLibCheck": true,
         "noEmit": true
     },
-    "include": ["src"],
+    "include": [
+        "src"
+    ],
     "exclude": [
         "node_modules"
     ]

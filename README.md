@@ -80,6 +80,10 @@ docker run --network host --env-file .env reji-cleaner
 # Run the application
 bun src/index.ts
 
+# Check types and formatting
+bun run typecheck
+bun run fmt
+
 # Run linter
 bun run lint
 
@@ -95,7 +99,7 @@ bun test
 - `src/index.ts` - Main application
 - `.env` - Environment configuration (gitignored)
 - `Dockerfile` - Docker image definition
-- `biome.json` - Code formatter and linter configuration
+- `bunfig.toml` - Code formatter configuration
 
 ## Important Notes
 

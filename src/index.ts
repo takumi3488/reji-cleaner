@@ -1,5 +1,6 @@
 import { SpanKind, SpanStatusCode } from "@opentelemetry/api";
 import { SeverityNumber } from "@opentelemetry/api-logs";
+
 import { meter, otelLogger, shutdownTelemetry, withSpan } from "./telemetry";
 
 // url.full span attributes must not carry userinfo credentials (OTel semconv)
@@ -184,7 +185,7 @@ class DockerRegistryClient {
 		otelLogger.emit({
 			severityNumber: severities[level],
 			severityText: level.toUpperCase(),
-			// biome-ignore lint/suspicious/noControlCharactersInRegex: strip ANSI color codes from telemetry
+			// eslint-disable-next-line no-control-regex -- strip ANSI color codes from telemetry
 			body: message.replace(/\x1b\[[0-9;]*m/g, ""),
 		});
 	}
@@ -200,7 +201,7 @@ class DockerRegistryClient {
 			...additionalHeaders,
 		};
 		if (this.authHeader) {
-			// @ts-expect-error
+			// @ts-expect-error HeadersInit also allows arrays and Headers
 			headers.Authorization = this.authHeader;
 		}
 		return headers;

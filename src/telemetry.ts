@@ -4,8 +4,8 @@ import {
 	type Span,
 	type SpanOptions,
 	SpanStatusCode,
-	type Tracer,
 	trace,
+	type Tracer,
 } from "@opentelemetry/api";
 import { type Logger, logs } from "@opentelemetry/api-logs";
 import { OTLPLogExporter } from "@opentelemetry/exporter-logs-otlp-grpc";
@@ -36,9 +36,9 @@ const SERVICE_NAME = Bun.env.OTEL_SERVICE_NAME || "reji-cleaner";
 // telemetry stays disabled (no-op providers) unless one is configured.
 const telemetryEnabled = Boolean(
 	Bun.env.OTEL_EXPORTER_OTLP_ENDPOINT ||
-		Bun.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT ||
-		Bun.env.OTEL_EXPORTER_OTLP_METRICS_ENDPOINT ||
-		Bun.env.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT,
+	Bun.env.OTEL_EXPORTER_OTLP_TRACES_ENDPOINT ||
+	Bun.env.OTEL_EXPORTER_OTLP_METRICS_ENDPOINT ||
+	Bun.env.OTEL_EXPORTER_OTLP_LOGS_ENDPOINT,
 );
 
 let tracerProvider: NodeTracerProvider | undefined;
@@ -74,7 +74,9 @@ if (telemetryEnabled) {
 
 	loggerProvider = new LoggerProvider({
 		resource,
-		processors: [new BatchLogRecordProcessor(new OTLPLogExporter())],
+		processors: [
+			new BatchLogRecordProcessor({ exporter: new OTLPLogExporter() }),
+		],
 	});
 	logs.setGlobalLoggerProvider(loggerProvider);
 }
