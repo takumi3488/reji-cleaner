@@ -15,7 +15,7 @@ COPY src /app/src
 RUN bun compile --outfile reji-cleaner ./src/index.ts
 
 # Runtime stage
-FROM gcr.io/distroless/base-debian13@sha256:f4a335ca209e1d2ee873102c17c389ad0142e3d5b21aee2817e9cc9c01d87d20
+FROM gcr.io/distroless/base-debian13@sha256:923cd61432dc06a56a66d41059814c462411d341c2e5aec92f3f281667a6dd69
 WORKDIR /app
 
 COPY --from=builder /app/reji-cleaner reji-cleaner
